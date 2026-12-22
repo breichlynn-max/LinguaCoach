@@ -1,0 +1,11 @@
+LINGUACOACH STUDIO — Responsive update for the installed Studio version
+
+Extract this ZIP and merge its LinguaCoach-Plus CONTENTS into your existing LinguaCoach-Plus folder, replacing matching files. Back up first. No database, passwords, packages, backend or mobile code are overwritten.
+Restart React if needed. Your browser screenshot showed localhost:3001, so use the exact port printed by npm start.
+Includes the earlier React cleanup and Lina textbox fixes; no need to manually add them again.
+
+Test Chrome device toolbar (F12, Ctrl+Shift+M) at 320, 375, 390, 768, 1024, 1440 px: Learn, Lina, conversations, practice, profile, history, login, operator login and dashboard. Verify no page-level horizontal scroll and all buttons remain reachable. Data tables intentionally scroll within their containers.
+Test the GitHub Pages demo separately after publishing docs.
+
+Expo: from the mobile folder, run cd .\LinguaCoachMobile, then Test-Path .\package.json (must be True), npm install, npx expo start --clear.
+Course engine tests passed; full React build and actual browser rendering could not be verified on this machine because dependency installation and browser runtime were unavailable.

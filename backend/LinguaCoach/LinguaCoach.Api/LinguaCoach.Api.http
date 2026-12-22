@@ -1,0 +1,7 @@
+# quick lil note: tiny manual api smoke test file for local backend calls.
+@LinguaCoach.Api_HostAddress = http://localhost:5049
+
+GET {{LinguaCoach.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

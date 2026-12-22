@@ -1,0 +1,15 @@
+LINGUACOACH STUDIO — UPDATE FOR THE ELEVATE PROJECT
+
+1. Stop the Visual Studio API (Shift+F5), React terminal and Expo terminal (Ctrl+C).
+2. Make a copy of your existing LinguaCoach-Plus project. Your existing PostgreSQL backup can be retained.
+3. Extract this ZIP. Copy the CONTENTS of the extracted LinguaCoach-Plus folder into your existing LinguaCoach-Plus (the folder with backend, frontend, mobile, docs). Approve merging/replacing matching files.
+4. No database migration or password change is needed for this update. Do not replace your local configuration or User Secrets.
+5. In Visual Studio 2022, open your existing solution backend/LinguaCoach/LinguaCoach.sln. Build > Rebuild Solution, then F5. Swagger: https://localhost:7187/swagger
+6. In a separate PowerShell terminal, cd to your existing frontend directory and run npm start. Open http://localhost:3000/home and hard-refresh Ctrl+F5. If dependencies are missing, run npm install first.
+7. Verify: sign in, inspect Learn, hover/click Start Lesson, preview phrases, complete a lesson, quick challenge, try conversations, review/history/profile. New layout shares navigation.
+8. For Lina: open Ollama (or start its server if not running). Run ollama list in another PowerShell and verify your configured model is installed. With profile set to French, A1, click Practice a conversation and send the prefilled prompt. Expected: short French question. Answer in French; tune model if needed. No model training is included. This feature uses actual Ollama responses; it will report errors rather than invent replies.
+9. Mobile: cd to mobile/LinguaCoachMobile and run npx expo start --clear; use the existing API LAN address setup. Test with phone and backend on same network. Native lesson audio is not implemented; on web, browser speech is used.
+10. GitHub Pages: docs is a static, interactive demo; it does not connect to your local backend, SQL database or Ollama. Do not publish secrets or database backups. Only push once local tests pass.
+
+Course XP and lesson data remain local to each device/language; selecting a course inside the studio does not change your AI profile learning language. Set the latter under Profile.
+Validation here: React production build, Expo TypeScript check, core lesson tests and DOM interaction tests. .NET, PostgreSQL integration, Ollama output and real phone interaction require your Windows local environment.

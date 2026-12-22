@@ -1,0 +1,40 @@
+# Visual Studio / .NET
+bin/
+obj/
+.vs/
+*.user
+*.suo
+
+# React / Node
+node_modules/
+dist/
+build/
+
+# Environment / secrets
+.env
+.env.*
+appsettings.Development.json
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+!.env.example
+**/appsettings.*.local.json
+**/appsettings.Development.json
+**/.expo/
+**/.vscode/
+**/.claude/
+*.zip
+*.pfx
+*.pem
+*.sqlite
+*.db
+*.keystore
+*.apk
+*.aab
+*.ipa
+Pods/
+DerivedData/

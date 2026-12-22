@@ -1,0 +1,58 @@
+/* quick lil note: these styles hold the web look together, so tiny changes can affect a lot of screens. */
+:root {
+  --color-primary: #5140c5;
+  --color-primary-dark: #392c9b;
+  --color-primary-light: #9e91e7;
+  --color-primary-soft: #cec5f7;
+  --color-primary-tint: #eeebff;
+
+  --color-secondary: #d9ef9c;
+  --color-accent: #22c55e;
+
+  --color-bg: #f6f5fa;
+  --color-bg-soft: #eeebff;
+  --color-bg-alt: #ffffff;
+  --color-card: #ffffff;
+  --color-card-soft: #faf9fd;
+  --color-surface: #ffffff;
+  --color-surface-soft: #faf9fd;
+  --color-border: #e4e2ed;
+  --color-border-strong: #c9c3e5;
+
+  --color-text: #27243f;
+  --color-text-soft: #69667b;
+  --color-text-muted: #77738a;
+
+  --color-success: #22c55e;
+  --color-success-bg: #e9fbea;
+
+  --color-warning: #f59e0b;
+  --color-warning-bg: #fff4d8;
+
+  --color-info: #38bdf8;
+  --color-info-bg: #e8f7ff;
+
+  --color-danger: #ef4444;
+  --color-danger-bg: #fee2e2;
+
+  --color-tag-bg: #eeebff;
+  --color-tag-text: #392c9b;
+
+  --gradient-primary: linear-gradient(135deg, #5140c5 0%, #5140c5 52%, #392c9b 100%);
+  --gradient-soft: linear-gradient(135deg, #ffffff 0%, #faf9fd 52%, #eeebff 100%);
+
+  --radius-xs: 12px;
+  --radius-sm: 14px;
+  --radius-md: 18px;
+  --radius-lg: 22px;
+  --radius-xl: 28px;
+
+  --shadow-soft: 0 18px 45px rgba(81, 64, 197, 0.12);
+  --shadow-card: 0 10px 30px rgba(57, 44, 155, 0.1);
+  --shadow-focus: 0 0 0 4px rgba(81, 64, 197, 0.16);
+
+  --container-mobile: 430px;
+  --container-learner: 1180px;
+  --container-auth: 1160px;
+  --sidebar-width: 320px;
+}

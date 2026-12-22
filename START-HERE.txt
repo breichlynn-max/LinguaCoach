@@ -1,0 +1,6 @@
+LinguaCoach Elevate is a major web/mobile redesign of the senior project.
+If you already have LinguaCoach Plus, use the matching update ZIP. Stop the dev servers and back up your source and PostgreSQL first.
+Keep the existing local connection settings (your actual port, database and password in User Secrets).
+Open README.md and TEST-CHECKLIST.md for setup and validation.
+The docs/ directory is the static GitHub Pages preview.
+No database dump, credentials or dependencies are included.

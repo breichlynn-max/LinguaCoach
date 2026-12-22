@@ -1,0 +1,12 @@
+import {Unit,Phrase} from './catalog';
+export type Progress={xp:number;goal:number;days:Record<string,number>;completed:Record<string,number>;mistakes:string[];attempts:number;correct:number};
+export type Question=Phrase & {kind:'choice'|'listen'|'type'|'order';options:string[];words:{word:string;id:number}[]};
+export function dayKey(d?:Date):string;
+export function emptyProgress():Progress;
+export function readProgress(storage:{getItem:(key:string)=>string|null},key:string):Progress;
+export function matches(a:string,b:string):boolean;
+export function streak(days:Record<string,number>,now?:Date):number;
+export function questions(language:string,unit:Unit,reviewIds?:string[]|null):Question[];
+export function recordAnswer(p:Progress,q:Question,ok:boolean):Progress;
+export function finishLesson(p:Progress,unit:string,correct:number,total:number,review?:boolean,date?:string):Progress;
+export function unlocked(p:Progress,index:number):boolean;

@@ -1,0 +1,5 @@
+/* quick lil note: these styles hold the web look together, so tiny changes can affect a lot of screens. */
+/* Global stylesheet entry imported by the React app. */
+@import "./styles/theme.css";
+@import "./styles/global.css";
+@import "./styles/learner.css";

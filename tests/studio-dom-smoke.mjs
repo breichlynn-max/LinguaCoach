@@ -1,0 +1,31 @@
+import {createRequire} from 'node:module';import assert from 'node:assert/strict';
+import {pathToFileURL} from 'node:url';
+const require=createRequire(process.cwd()+'/frontend/package.json');
+const {JSDOM}=require('jsdom');
+const dom=new JSDOM('<div id="app"></div>',{url:'http://localhost:8765'});
+for(const n of ['window','document','location','localStorage'])globalThis[n]=dom.window[n];
+dom.window.scrollTo=()=>{};
+globalThis.confirm=()=>true;globalThis.alert=()=>{};
+await import(pathToFileURL(process.cwd()+'/docs/studio.mjs').href);
+const click=(a,v)=>{const b=document.querySelector('[data-action="'+a+'"]'+(v===undefined?'':'[data-value="'+v+'"]'));assert.ok(b,a);b.click()};
+const answerChoice=(text)=>{const b=[...document.querySelectorAll('[data-action=choose]')].find(x=>x.textContent===text);assert.ok(b,text);b.click();click('check');click('next')};
+assert.match(document.body.textContent,/Your learning trail/);
+click('start','hello');
+answerChoice('Bonjour');
+click('hint');assert.match(document.querySelector('#hint').textContent,/Good evening/);
+// Intentionally fail a question.
+const wrong=[...document.querySelectorAll('[data-action=choose]')].find(b=>b.textContent!=='Bonsoir');wrong.click();click('check');assert.match(document.body.textContent,/Not quite/);click('next');
+const input=document.querySelector('#answer');input.value='Merci';input.dispatchEvent(new dom.window.Event('input',{bubbles:true}));click('check');click('next');
+for(const text of ['Je','m’appelle','Lina']){const b=[...document.querySelectorAll('[data-action=word]')].find(b=>b.textContent===text);assert.ok(b,text);b.click()}
+click('check');click('next');answerChoice('À demain');
+assert.match(document.body.textContent,/Lesson complete/);click('nav','path');assert.equal(document.querySelector('[data-value=cafe]').disabled,false);
+click('nav','review');click('review-start','hello');answerChoice('Bonsoir');assert.match(document.body.textContent,/Review complete/);click('nav','review');assert.match(document.body.textContent,/No mistakes yet/);
+click('nav','profile');assert.match(document.body.textContent,/60Total XP/);
+click('nav','phrasebook');assert.match(document.body.textContent,/phrasebook/i);
+const search=document.querySelector('#phrase-search');search.value='hotel';search.dispatchEvent(new dom.window.Event('input',{bubbles:true}));assert.match(document.querySelector('#phrase-results').textContent,/No matching phrases/);
+search.value='reservation';search.dispatchEvent(new dom.window.Event('input',{bubbles:true}));assert.match(document.querySelector('#phrase-results').textContent,/reservation/i);
+const lang=document.querySelector('#lang');lang.value='Spanish';lang.dispatchEvent(new dom.window.Event('change',{bubbles:true}));assert.equal(document.querySelector('[data-value=cafe]').disabled,true);
+const french=document.querySelector('#lang');french.value='French';french.dispatchEvent(new dom.window.Event('change',{bubbles:true}));assert.equal(document.querySelector('[data-value=cafe]').disabled,false);
+console.log('DOM interaction smoke test passed: lesson, all exercise types, mistakes, unlock, review, progress');
+click('nav','path');click('study','cafe');assert.match(document.body.textContent,/Lesson preview/);assert.match(document.body.textContent,/Listen/);click('nav','path');click('challenge');assert.match(document.body.textContent,/Quick challenge/);assert.match(document.body.textContent,/1 of 5/);click('exit');assert.match(document.body.textContent,/Your learning trail/);
+console.log('Studio additions passed: lesson preview, quick challenge and exit');

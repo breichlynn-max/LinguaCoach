@@ -1,0 +1,58 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-linguacoach}
+      POSTGRES_USER: ${POSTGRES_USER:-linguacoach}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-linguacoach_demo}
+    volumes:
+      - linguacoach-postgres:/var/lib/postgresql/data
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "pg_isready -U ${POSTGRES_USER:-linguacoach} -d ${POSTGRES_DB:-linguacoach}"
+        ]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  backend:
+    build:
+      context: .
+      dockerfile: backend/LinguaCoach/Dockerfile
+    restart: unless-stopped
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_URLS: http://+:8080
+      ConnectionStrings__Default: Host=postgres;Port=5432;Database=${POSTGRES_DB:-linguacoach};Username=${POSTGRES_USER:-linguacoach};Password=${POSTGRES_PASSWORD:-linguacoach_demo}
+      Database__ApplyMigrations: "true"
+      Database__SeedDemoData: "true"
+      Ai__DemoMode: "true"
+      Cors__AllowedOrigins__0: http://localhost:${WEB_PORT:-3000}
+      Ollama__BaseUrl: http://host.docker.internal:11434
+      Ollama__Model: llama3.2:3b
+    ports:
+      - "${API_PORT:-5049}:8080"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+      args:
+        REACT_APP_API_BASE_URL: http://localhost:${API_PORT:-5049}/api
+    restart: unless-stopped
+    ports:
+      - "${WEB_PORT:-3000}:80"
+    depends_on:
+      backend:
+        condition: service_started
+
+volumes:
+  linguacoach-postgres:
